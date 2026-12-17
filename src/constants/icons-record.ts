@@ -1,9 +1,7 @@
 import type { ComponentType, SVGProps } from 'react';
 import {
   LayoutDashboard,
-  Map,
   ClipboardList,
-  Trophy,
   Settings,
   User,
   GraduationCap,
@@ -20,9 +18,7 @@ export type IconType = ComponentType<SVGProps<SVGSVGElement>>;
 
 export const iconsRecord: Record<string, IconType> = {
   dashboard: LayoutDashboard,
-  journey: Map,
   activities: ClipboardList,
-  achievements: Trophy,
   settings: Settings,
   user: User,
 
