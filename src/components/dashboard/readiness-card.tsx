@@ -36,7 +36,7 @@ export default function ReadinessCard({ learner, overall }: ReadinessCardProps) 
             <ReadinessRing value={value} size={110} strokeWidth={10} />
             <div className="absolute inset-0 flex flex-col items-center justify-center">
               <div className="text-2xl font-semibold text-slate-900">{value}%</div>
-              <div className="text-[10px] tracking-wide text-slate-500">Readiness</div>
+              <div className="text-xs text-slate-600">Readiness</div>
             </div>
           </div>
         </div>

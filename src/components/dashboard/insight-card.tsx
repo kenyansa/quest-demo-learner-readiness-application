@@ -23,7 +23,7 @@ export default function InsightCard({ focusSkill, message }: InsightCardProps) {
       <h2 className="mt-2 text-sm font-semibold leading-snug">Focus on {focusSkill.label} next.</h2>
       <p className="mb-3 mt-1 text-xs leading-snug text-white/90">{message}</p>
 
-      <Button asChild variant="secondary" size="lg" className="mt-auto w-full">
+      <Button asChild variant="secondary" className="mt-auto w-full">
         <Link to={`/skills/${focusSkill.id}`}>Go to {focusSkill.label}</Link>
       </Button>
     </section>

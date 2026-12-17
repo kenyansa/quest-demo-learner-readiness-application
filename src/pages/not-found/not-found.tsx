@@ -14,7 +14,7 @@ export default function NotFound() {
             </p>
           </div>
 
-          <Button asChild size="lg" className="w-full">
+          <Button asChild className="w-full">
             <Link to="/">Back to Dashboard</Link>
           </Button>
         </CardContent>

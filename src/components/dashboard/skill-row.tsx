@@ -18,8 +18,7 @@ export default function SkillRow({ skill }: SkillRowProps) {
   return (
     <Link
       to={`/skills/${skill.id}`}
-      className="block rounded-lg px-2.5 py-2 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-200 transition"
-      aria-label={`View details for ${skill.label}`}
+      className="block rounded-lg px-2.5 py-2 hover:bg-slate-50 transition"
     >
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2 min-w-0">
@@ -40,7 +39,12 @@ export default function SkillRow({ skill }: SkillRowProps) {
         </div>
       </div>
 
-      <Progress value={skill.score} className="mt-1.5" barClassName={meta.barClass} />
+      <Progress
+        value={skill.score}
+        className="mt-1.5"
+        barClassName={meta.barClass}
+        aria-hidden
+      />
     </Link>
   );
 }

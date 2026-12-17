@@ -24,10 +24,10 @@ export default function UpNextCard({ activities }: UpNextCardProps) {
 
         <Link
           to="/activities"
-          aria-label="View all activities"
           className="inline-flex min-h-11 items-center px-2 text-xs font-medium text-blue-900 hover:underline"
         >
           View all
+          <span className="sr-only">&nbsp;activities</span>
         </Link>
       </header>
 

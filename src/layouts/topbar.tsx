@@ -20,14 +20,17 @@ export default function Topbar({ learner }: TopbarProps) {
 
         <Link
           to="/profile"
-          aria-label={`${learner.name}, ${grade}. View your profile`}
           className="flex min-h-11 items-center gap-3 rounded-lg px-2 hover:bg-slate-50"
         >
           <span className="text-right leading-tight">
             <span className="block text-sm font-medium text-slate-900">{learner.name}</span>
             <span className="block text-xs text-slate-500">{grade}</span>
           </span>
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-200 text-sm font-medium text-slate-700">
+          <span className="sr-only">View your profile</span>
+          <span
+            aria-hidden
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-200 text-sm font-medium text-slate-700"
+          >
             {learner.name.charAt(0).toUpperCase()}
           </span>
         </Link>
