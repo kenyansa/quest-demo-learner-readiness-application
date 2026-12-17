@@ -10,7 +10,7 @@ export default function SkillBreakdown({ skills }: SkillBreakdownProps) {
     <section className="bg-white border border-slate-200 rounded-xl shadow-sm p-4 md:p-5">
       <header>
         <h2 className="text-sm font-semibold text-slate-900">Skill area breakdown</h2>
-        <p className="text-xs text-slate-500 mt-0.5">Tap a skill to see your next steps</p>
+        <p className="text-xs text-slate-500 mt-0.5">Choose a skill to see your next steps</p>
       </header>
 
       <div className="mt-4 space-y-3">
