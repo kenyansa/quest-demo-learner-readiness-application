@@ -19,12 +19,12 @@ export function Button({
   ...props
 }: ButtonProps) {
   const base =
-    'inline-flex items-center justify-center rounded-md font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-900 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none';
+    'inline-flex items-center justify-center rounded-md font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none';
 
   const variants: Record<ButtonVariant, string> = {
-    primary: 'bg-blue-900 text-white hover:opacity-90',
-    secondary: 'bg-slate-100 text-blue-700 hover:bg-slate-200',
-    ghost: 'bg-transparent text-blue-700 hover:bg-slate-100',
+    primary: 'bg-navy text-white hover:opacity-90',
+    secondary: 'bg-slate-100 text-navy hover:bg-slate-200',
+    ghost: 'bg-transparent text-navy hover:bg-slate-100',
   };
 
   const sizes: Record<ButtonSize, string> = {

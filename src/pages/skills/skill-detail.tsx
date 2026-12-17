@@ -1,114 +1,121 @@
 import { Link, useParams } from 'react-router-dom';
-import { Button } from '@/components/ui/button';
+import ActivityList from '@/components/dashboard/activity-list';
+import CompletionNotice from '@/components/dashboard/completion-notice';
+import FitBadge from '@/components/dashboard/fit-badge';
+import MessagePage from '@/components/message-page';
 import { Card, CardContent } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
+import { iconsRecord } from '@/constants/icons-record';
+import { useCompletedActivities } from '@/hooks/use-completed-activities';
+import { useGoal } from '@/hooks/use-goal';
+import { usePageTitle } from '@/hooks/use-page-title';
+import { planActivities } from '@/lib/activities';
+import { compareToGoal, type SkillFit } from '@/lib/goal-fit';
 import { skillMeta } from '@/lib/skill-meta';
-import { skillStatus } from '@/lib/skill-status';
-import type { SkillId } from '@/types/readiness';
-import { cn, formatDueDate, isOverdue, sortActivitiesByPriorityThenDueDate } from '@/utils/utils';
-import { Badge } from '@/components/ui/badge';
+import type { Goal } from '@/types/goal';
 import { activities, readiness } from '@/utils/mock';
+import { cn } from '@/utils/utils';
 
 export default function SkillDetail() {
   const { skillId } = useParams();
-  const id = skillId as SkillId | undefined;
+  const { goal } = useGoal();
+  const fit = compareToGoal(readiness.skills, goal).find(({ skill }) => skill.id === skillId);
 
-  const skill = readiness.skills.find((s) => s.id === id);
-
-  if (!id || !skill) {
+  if (!fit) {
     return (
-      <div className="p-4 space-y-4">
-        <Card className="border border-slate-200/40 shadow-sm hover:shadow-md transition-all">
-          <CardContent className="p-6 space-y-4">
-            <h1 className="text-lg font-semibold text-blue-900">Skill not found</h1>
-            <p className="text-sm text-slate-600">
-              We couldn’t find that skill. Please go back to your dashboard.
-            </p>
-            <Button asChild className="w-full">
-              <Link to="/">Back to Dashboard</Link>
-            </Button>
-          </CardContent>
-        </Card>
-      </div>
+      <MessagePage
+        title="Skill not found"
+        message="We couldn’t find that skill. Your dashboard lists them all."
+      />
     );
   }
 
-  const meta = skillMeta[skill.id];
-  const status = skillStatus[skill.status];
-  const Icon = meta.icon;
+  return <SkillView fit={fit} goal={goal} />;
+}
 
-  const suggested = activities
-    .slice()
-    .sort(sortActivitiesByPriorityThenDueDate)
-    .filter((activity) => activity.skill === skill.id)
-    .slice(0, 2);
+function SkillView({ fit, goal }: { fit: SkillFit; goal: Goal }) {
+  const { skill, target, gap, isOnTarget } = fit;
+  usePageTitle(skill.label);
+  const { doneIds, justDone, complete, undo, dismiss } = useCompletedActivities();
+
+  const { icon: Icon, iconClass, tintClass } = skillMeta[skill.id];
+  const Back = iconsRecord.arrowLeft;
+  const areas = [...skill.areas].sort((a, b) => a.score - b.score);
+  const plan = planActivities(
+    activities.filter((activity) => activity.skill === skill.id),
+    { doneIds }
+  );
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-xl md:text-2xl font-semibold text-blue-900 leading-snug">
-        {skill.label}
-      </h1>
+    <div className="mx-auto w-full max-w-3xl space-y-6">
+      <header>
+        <Link
+          to="/"
+          className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-navy hover:underline"
+        >
+          <Back className="h-4 w-4" aria-hidden />
+          Dashboard
+        </Link>
+        <div className="mt-1 flex items-center gap-3">
+          <span className={cn('rounded-xl p-2.5', tintClass)}>
+            <Icon className={cn('h-6 w-6', iconClass)} aria-hidden />
+          </span>
+          <h1 className="text-3xl font-bold text-navy">{skill.label}</h1>
+        </div>
+        <p className="mt-2 text-sm text-slate-700">{skill.description}</p>
+      </header>
 
-      <Card className="border border-slate-200/40 shadow-sm hover:shadow-md transition-all rounded-xl">
-        <CardContent className="p-6 space-y-4">
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <div className={cn('p-2 rounded-md', meta.tintClass)}>
-                <Icon className={cn('h-5 w-5', meta.iconClass)} />
-              </div>
-
-              <div>
-                <p className="text-sm font-medium text-blue-900">{skill.label}</p>
-                <Badge variant={status.variant} className="mt-1">
-                  {status.label}
-                </Badge>
-              </div>
-            </div>
-
-            <p className="text-lg font-semibold text-slate-900">{skill.score}%</p>
+      <Card>
+        <CardContent className="space-y-4 sm:p-5">
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-5xl font-semibold text-slate-900">{skill.score}%</p>
+            <FitBadge gap={gap} />
           </div>
-
-          <div className="space-y-2">
-            <Progress value={skill.score} aria-label={`${skill.label} score`} />
-            <p className="text-sm text-slate-700 leading-relaxed">{skill.description}</p>
-          </div>
+          <Progress
+            value={skill.score}
+            target={target}
+            barClassName={isOnTarget ? 'bg-emerald-600' : 'bg-navy'}
+            aria-label={`${skill.label} score`}
+          />
+          <p className="text-sm text-slate-700">
+            {isOnTarget
+              ? `You’ve reached the ${goal.shortLabel} goal of ${target}%. Keep it up.`
+              : `The goal for ${goal.shortLabel} is ${target}%. Every activity below helps you get there.`}
+          </p>
         </CardContent>
       </Card>
 
-      <Card className="border border-slate-200/40 shadow-sm hover:shadow-md transition-all rounded-xl">
-        <CardContent className="p-6 space-y-3">
-          <h2 className="text-sm font-semibold text-blue-900">Suggested next steps</h2>
+      {areas.length > 0 && (
+        <section>
+          <h2 className="text-xl font-bold text-navy">What makes up your score</h2>
+          <p className="mt-0.5 text-sm text-slate-700">
+            Start with {areas[0].label.toLowerCase()}. It has the most room to grow.
+          </p>
+          <ul className="mt-4 space-y-4">
+            {areas.map(({ label, score }) => (
+              <li key={label}>
+                <p className="flex justify-between text-sm">
+                  <span className="text-slate-900">{label}</span>
+                  <span className="font-semibold text-slate-900">{score}%</span>
+                </p>
+                <Progress value={score} className="mt-1.5" aria-hidden />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
-          {suggested.length === 0 ? (
-            <p className="text-sm text-slate-600">No activities available for this skill yet.</p>
-          ) : (
-            <ul className="space-y-2">
-              {suggested.map((a) => (
-                <li
-                  key={a.id}
-                  className="border border-slate-200/30 rounded-lg p-3 shadow-sm"
-                >
-                  <p className="text-sm font-medium text-blue-900">{a.title}</p>
-                  <p className="text-xs text-slate-600 mt-1">{a.description}</p>
+      <section>
+        <h2 className="mb-3 text-xl font-bold text-navy">Ways to grow</h2>
+        <ActivityList
+          activities={[...plan.deadlines, ...plan.more, ...plan.done]}
+          doneIds={doneIds}
+          onComplete={complete}
+          onUndo={undo}
+        />
+      </section>
 
-                  {a.durationMinutes && (
-                    <p className="text-xs text-slate-600 mt-2">{a.durationMinutes} min</p>
-                  )}
-                  {a.dueDate && (
-                    <p className="text-xs text-slate-600 mt-2">
-                      {isOverdue(a) ? 'Was due' : 'Due'} {formatDueDate(a.dueDate)}
-                    </p>
-                  )}
-                </li>
-              ))}
-            </ul>
-          )}
-        </CardContent>
-      </Card>
-
-      <Button asChild className="w-full">
-        <Link to="/">Back to Dashboard</Link>
-      </Button>
+      {justDone && <CompletionNotice activity={justDone} onUndo={undo} onDismiss={dismiss} />}
     </div>
   );
 }

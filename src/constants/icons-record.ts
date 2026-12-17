@@ -1,25 +1,28 @@
 import type { ComponentType, SVGProps } from 'react';
 import {
-  LayoutDashboard,
-  ClipboardList,
-  Settings,
-  User,
-  GraduationCap,
-  Briefcase,
-  HeartHandshake,
-  Rocket,
-  Sparkles,
-  Clock,
+  ArrowLeft,
   ArrowRight,
+  Briefcase,
+  Check,
+  ChevronDown,
+  CircleCheck,
+  ClipboardList,
+  GraduationCap,
+  HeartHandshake,
+  IdCard,
+  Landmark,
+  LayoutDashboard,
+  Rocket,
+  Store,
+  User,
+  Wrench,
 } from 'lucide-react';
-import TrendWave from '@/assets/icons/trend-wave';
 
 export type IconType = ComponentType<SVGProps<SVGSVGElement>>;
 
-export const iconsRecord: Record<string, IconType> = {
+export const iconsRecord = {
   dashboard: LayoutDashboard,
   activities: ClipboardList,
-  settings: Settings,
   user: User,
 
   academics: GraduationCap,
@@ -27,8 +30,14 @@ export const iconsRecord: Record<string, IconType> = {
   life_skills: HeartHandshake,
   entrepreneurship: Rocket,
 
-  ai: Sparkles,
-  upNext: Clock,
+  university: Landmark,
+  tvet: Wrench,
+  work: IdCard,
+  business: Store,
+
+  arrowLeft: ArrowLeft,
   arrowRight: ArrowRight,
-  trendWave: TrendWave,
-};
+  check: Check,
+  chevronDown: ChevronDown,
+  done: CircleCheck,
+} satisfies Record<string, IconType>;

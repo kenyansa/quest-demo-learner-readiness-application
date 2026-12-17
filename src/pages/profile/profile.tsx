@@ -1,22 +1,31 @@
 import { Card, CardContent } from '@/components/ui/card';
+import { useCompletedActivities } from '@/hooks/use-completed-activities';
+import { useGoal } from '@/hooks/use-goal';
+import { usePageTitle } from '@/hooks/use-page-title';
 import { gradeLabel, schoolStage } from '@/lib/grade';
+import { activities, readiness } from '@/utils/mock';
 import { formatMonthYear } from '@/utils/utils';
-import { readiness } from '@/utils/mock';
 
 export default function Profile() {
+  usePageTitle('Profile');
   const { learner } = readiness;
+  const { goal } = useGoal();
+  const { doneIds } = useCompletedActivities();
+  const doneCount = activities.filter(({ id }) => doneIds.includes(id)).length;
 
   const details = [
     { label: 'Name', value: learner.name },
     { label: 'Grade', value: gradeLabel(learner.grade) },
     { label: 'School stage', value: schoolStage(learner.grade) },
     { label: 'Grade ends', value: formatMonthYear(learner.gradeEndsOn) },
+    { label: 'After school', value: goal.label },
+    { label: 'Activities done', value: `${doneCount} of ${activities.length}` },
   ];
 
   return (
-    <Card className="mx-auto w-full max-w-4xl">
+    <Card className="mx-auto w-full max-w-3xl">
       <CardContent className="p-6 sm:p-8">
-        <h1 className="mb-6 text-xl font-semibold text-blue-900 sm:text-2xl">Profile</h1>
+        <h1 className="mb-6 text-3xl font-bold text-navy">Profile</h1>
 
         <dl className="space-y-4">
           {details.map(({ label, value }) => (

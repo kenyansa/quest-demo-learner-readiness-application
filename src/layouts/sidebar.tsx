@@ -14,8 +14,8 @@ export default function Sidebar() {
               cn(
                 'flex min-h-11 items-center gap-3 rounded-md px-3 text-sm font-medium transition-colors',
                 isActive
-                  ? 'bg-slate-100 text-blue-800'
-                  : 'text-slate-800 hover:bg-slate-100 hover:text-blue-800'
+                  ? 'bg-slate-100 text-navy'
+                  : 'text-slate-800 hover:bg-slate-100 hover:text-navy'
               )
             }
           >
