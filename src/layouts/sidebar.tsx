@@ -14,7 +14,7 @@ const navItems = [
 
 export default function Sidebar() {
   return (
-    <aside className="w-64 bg-white min-h-screen p-4">
+    <aside className="w-64 bg-white p-4">
       <nav className="space-y-1">
         {navItems.map(({ label, to, icon: Icon }) => (
           <NavLink
