@@ -19,7 +19,7 @@ export default function SkillDetail() {
       <div className="p-4 space-y-4">
         <Card className="border border-slate-200/40 shadow-sm hover:shadow-md transition-all">
           <CardContent className="p-6 space-y-4">
-            <h1 className="text-lg font-semibold text-violet-700">Skill not found</h1>
+            <h1 className="text-lg font-semibold text-blue-900">Skill not found</h1>
             <p className="text-sm text-slate-600">
               We couldn’t find that skill. Please go back to your dashboard.
             </p>
@@ -43,7 +43,7 @@ export default function SkillDetail() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-xl md:text-2xl font-semibold text-violet-700 leading-snug">
+      <h1 className="text-xl md:text-2xl font-semibold text-blue-900 leading-snug">
         {skill.label}
       </h1>
 
@@ -56,7 +56,7 @@ export default function SkillDetail() {
               </div>
 
               <div>
-                <p className="text-sm font-medium text-violet-700">{skill.label}</p>
+                <p className="text-sm font-medium text-blue-900">{skill.label}</p>
                 <p className="text-xs text-slate-600">{statusLabel(skill.status)}</p>
               </div>
             </div>
@@ -73,7 +73,7 @@ export default function SkillDetail() {
 
       <Card className="border border-slate-200/40 shadow-sm hover:shadow-md transition-all rounded-xl">
         <CardContent className="p-6 space-y-3">
-          <h2 className="text-sm font-semibold text-violet-700">Suggested next steps</h2>
+          <h2 className="text-sm font-semibold text-blue-900">Suggested next steps</h2>
 
           {suggested.length === 0 ? (
             <p className="text-sm text-slate-600">No activities available for this skill yet.</p>
@@ -88,7 +88,7 @@ export default function SkillDetail() {
                     transition-all cursor-pointer
                   "
                 >
-                  <p className="text-sm font-medium text-violet-700">{a.title}</p>
+                  <p className="text-sm font-medium text-blue-900">{a.title}</p>
                   <p className="text-xs text-slate-600 mt-1">{a.description}</p>
 
                   {a.durationMinutes && (

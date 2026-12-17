@@ -51,7 +51,7 @@ export default function UpNextItem({ activity }: { activity: Activity }) {
 
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5 flex-wrap">
-            <p className="text-[13px] font-medium text-violet-900 truncate leading-snug">
+            <p className="text-[13px] font-medium text-blue-900 truncate leading-snug">
               {activity.title}
             </p>
 

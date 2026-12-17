@@ -2,7 +2,7 @@ const Activity = () => {
   return (
     <div className="bg-slate-50 min-h-screen p-4 sm:p-6 md:p-8">
       <div className="w-full max-w-6xl mx-auto bg-white rounded-xl shadow-sm p-6 sm:p-8">
-        <h1 className="text-xl sm:text-2xl font-semibold text-violet-700 mb-6">Activity Page</h1>
+        <h1 className="text-xl sm:text-2xl font-semibold text-blue-900 mb-6">Activity Page</h1>
 
         <p className="text-sm sm:text-base text-slate-700 mb-4">
           A placeholder page for activities.
