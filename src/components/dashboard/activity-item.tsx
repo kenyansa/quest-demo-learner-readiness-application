@@ -2,23 +2,30 @@ import { Link } from 'react-router-dom';
 import { Badge, type BadgeVariant } from '@/components/ui/badge';
 import { skillMeta } from '@/lib/skill-meta';
 import type { Activity, ActivityStatus } from '@/types/activity';
-import { cn, formatDueDate } from '@/utils/utils';
+import { cn, formatDueDate, isOverdue } from '@/utils/utils';
 
 const statusBadge: Record<ActivityStatus, { label: string; variant: BadgeVariant }> = {
-  deadline: { label: 'Deadline', variant: 'danger' },
-  recommended: { label: 'Recommended', variant: 'warning' },
+  deadline: { label: 'Deadline', variant: 'warning' },
+  recommended: { label: 'Recommended', variant: 'success' },
   optional: { label: 'Optional', variant: 'default' },
 };
 
-function getTimingText({ status, dueDate, durationMinutes }: Activity) {
-  if (status === 'deadline' && dueDate) return `Due ${formatDueDate(dueDate)}`;
+const overdueBadge = { label: 'Overdue', variant: 'danger' } as const;
+
+function getTimingText({ status, dueDate, durationMinutes }: Activity, overdue: boolean) {
+  if (status === 'deadline' && dueDate) {
+    return overdue
+      ? `Was due ${formatDueDate(dueDate)}. Ask your teacher what to do next.`
+      : `Due ${formatDueDate(dueDate)}`;
+  }
   return durationMinutes ? `${durationMinutes} min` : null;
 }
 
 export default function ActivityItem({ activity }: { activity: Activity }) {
   const { icon: Icon, iconClass, tintClass } = skillMeta[activity.skill];
-  const badge = statusBadge[activity.status];
-  const timing = getTimingText(activity);
+  const overdue = isOverdue(activity);
+  const badge = overdue ? overdueBadge : statusBadge[activity.status];
+  const timing = getTimingText(activity, overdue);
 
   return (
     <Link

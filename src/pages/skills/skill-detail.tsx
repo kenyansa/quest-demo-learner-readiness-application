@@ -4,7 +4,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { skillMeta } from '@/lib/skill-meta';
 import type { SkillId } from '@/types/readiness';
-import { cn, formatDueDate, sortActivitiesByPriorityThenDueDate, statusLabel } from '@/utils/utils';
+import { cn, formatDueDate, isOverdue, sortActivitiesByPriorityThenDueDate, statusLabel } from '@/utils/utils';
 import { Badge } from '@/components/ui/badge';
 import { activities, readiness } from '@/utils/mock';
 
@@ -92,7 +92,7 @@ export default function SkillDetail() {
                   )}
                   {a.dueDate && (
                     <p className="text-xs text-slate-600 mt-2">
-                      Due {formatDueDate(a.dueDate)}
+                      {isOverdue(a) ? 'Was due' : 'Due'} {formatDueDate(a.dueDate)}
                     </p>
                   )}
                 </li>

@@ -44,6 +44,17 @@ export function sortActivitiesByPriorityThenDueDate(a: Activity, b: Activity) {
   return a.title.localeCompare(b.title);
 }
 
+function toLocalIsoDate(date: Date) {
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${date.getFullYear()}-${month}-${day}`;
+}
+
+/** A deadline is overdue from the day after its due date, in the learner's own timezone. */
+export function isOverdue({ status, dueDate }: Activity, now = new Date()) {
+  return status === 'deadline' && dueDate !== null && dueDate < toLocalIsoDate(now);
+}
+
 // Dates in the JSON have no time, so format them in UTC to avoid showing the day before.
 export function formatDueDate(iso: string) {
   return new Date(iso).toLocaleDateString('en-KE', {
