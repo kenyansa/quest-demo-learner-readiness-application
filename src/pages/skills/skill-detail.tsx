@@ -4,7 +4,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { skillMeta } from '@/lib/skill-meta';
 import type { SkillId } from '@/types/readiness';
-import { sortActivitiesByPriorityThenDueDate, statusLabel } from '@/utils/utils';
+import { cn, sortActivitiesByPriorityThenDueDate, statusLabel } from '@/utils/utils';
 import { Badge } from '@/components/ui/badge';
 import { activities, readiness } from '@/utils/mock';
 
@@ -51,8 +51,8 @@ export default function SkillDetail() {
         <CardContent className="p-6 space-y-4">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="p-2 rounded-md" style={{ backgroundColor: `${meta.color}15` }}>
-                <Icon className="h-5 w-5" style={{ color: meta.color }} />
+              <div className={cn('p-2 rounded-md', meta.tintClass)}>
+                <Icon className={cn('h-5 w-5', meta.iconClass)} />
               </div>
 
               <div>
@@ -65,7 +65,7 @@ export default function SkillDetail() {
           </div>
 
           <div className="space-y-2">
-            <Progress value={skill.score} className="h-2 rounded-full bg-slate-200" />
+            <Progress value={skill.score} aria-label={`${skill.label} score`} />
             <p className="text-sm text-slate-700 leading-relaxed">{skill.description}</p>
           </div>
         </CardContent>

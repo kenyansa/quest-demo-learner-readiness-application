@@ -1,9 +1,23 @@
 @import 'tailwindcss';
 
+@theme {
+  --color-navy: #1c2f5e;
+  --color-navy-light: #5e78a8;
+  --color-bright-yellow: #ffd400;
+  --color-magenta-pink: #ff005c;
+  --color-dark-blue: #0f172a;
+  --color-grey-blue: #64748b;
+  --color-grey-1: #f8fafc;
+  --color-grey-2: #e2e8f0;
+  --color-success-green: #22c55e;
+  --color-warning-orange: #f59e0b;
+  --color-danger-red: #ef4444;
+}
+
 html,
 body {
   height: 100%;
 }
 body {
-  background: #f8fafc;
+  background: var(--color-grey-1);
 }

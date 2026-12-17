@@ -1,21 +1,37 @@
-import { iconsRecord } from '@/constants/icons-record';
-import { colorPalette } from './color-palette';
+import { iconsRecord, type IconType } from '@/constants/icons-record';
+import type { SkillId } from '@/types/readiness';
 
-export const skillMeta = {
+interface SkillMeta {
+  icon: IconType;
+  iconClass: string;
+  tintClass: string;
+  barClass: string;
+}
+
+// Class names are written out in full so Tailwind can find them.
+export const skillMeta: Record<SkillId, SkillMeta> = {
   academics: {
     icon: iconsRecord.academics,
-    color: colorPalette.navy,
+    iconClass: 'text-navy',
+    tintClass: 'bg-navy/10',
+    barClass: 'bg-navy',
   },
   career_skills: {
     icon: iconsRecord.career_skills,
-    color: colorPalette.magentaPink,
+    iconClass: 'text-magenta-pink',
+    tintClass: 'bg-magenta-pink/10',
+    barClass: 'bg-magenta-pink',
   },
   life_skills: {
     icon: iconsRecord.life_skills,
-    color: colorPalette.successGreen,
+    iconClass: 'text-success-green',
+    tintClass: 'bg-success-green/10',
+    barClass: 'bg-success-green',
   },
   entrepreneurship: {
     icon: iconsRecord.entrepreneurship,
-    color: colorPalette.warningOrange,
+    iconClass: 'text-warning-orange',
+    tintClass: 'bg-warning-orange/10',
+    barClass: 'bg-warning-orange',
   },
 };

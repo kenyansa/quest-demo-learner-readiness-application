@@ -27,7 +27,7 @@ export function AvatarFallback({ className, ...props }: React.HTMLAttributes<HTM
   return (
     <span
       className={cn(
-        'flex h-full w-full items-center justify-center text-sm font-medium text-greyBlue',
+        'flex h-full w-full items-center justify-center text-sm font-medium text-grey-blue',
         className
       )}
       {...props}

@@ -1,74 +1,40 @@
-import type { Activity } from '@/types/activity';
+import { Badge, type BadgeVariant } from '@/components/ui/badge';
 import { skillMeta } from '@/lib/skill-meta';
-import { colorPalette } from '@/lib/color-palette';
-import { formatDueDate } from '@/utils/utils';
+import type { Activity, ActivityStatus } from '@/types/activity';
+import { cn, formatDueDate } from '@/utils/utils';
 
-function getPill(activity: Activity) {
-  if (activity.status === 'deadline') {
-    return { label: 'Deadline', bg: `${colorPalette.dangerRed}20`, fg: colorPalette.dangerRed };
-  }
-  if (activity.status === 'recommended') {
-    return {
-      label: 'Recommended',
-      bg: `${colorPalette.warningOrange}20`,
-      fg: colorPalette.warningOrange,
-    };
-  }
-  return { label: 'Optional', bg: `${colorPalette.grey2}`, fg: colorPalette.greyBlue };
+const statusBadge: Record<ActivityStatus, { label: string; variant: BadgeVariant }> = {
+  deadline: { label: 'Deadline', variant: 'danger' },
+  recommended: { label: 'Recommended', variant: 'warning' },
+  optional: { label: 'Optional', variant: 'default' },
+};
+
+function getTimingText({ status, dueDate, durationMinutes }: Activity) {
+  if (status === 'deadline' && dueDate) return `Due ${formatDueDate(dueDate)}`;
+  return durationMinutes ? `${durationMinutes} min` : null;
 }
 
 export default function UpNextItem({ activity }: { activity: Activity }) {
-  const meta = skillMeta[activity.skill];
-  const pill = getPill(activity);
-
-  const metaText =
-    activity.status === 'deadline' && activity.dueDate
-      ? `Due ${formatDueDate(activity.dueDate)}`
-      : activity.durationMinutes
-        ? `${activity.durationMinutes} min`
-        : '';
+  const { icon: Icon, iconClass, tintClass } = skillMeta[activity.skill];
+  const badge = statusBadge[activity.status];
+  const timing = getTimingText(activity);
 
   return (
-    <div
-      className="
-        group flex items-start justify-between gap-2 rounded-lg border border-gray-200 px-2.5 py-2
-        cursor-pointer
-        bg-white
-        hover:bg-gray-50
-        hover:shadow-sm
-        active:translate-y-[1px] active:shadow-none
-        transition-all
-      "
-      onClick={() => console.log('Card clicked!', activity.title)}
-    >
-      <div className="flex items-start gap-2.5 flex-1 min-w-0">
-        <div
-          className="mt-0.5 p-1.5 rounded-md shrink-0"
-          style={{ backgroundColor: `${meta.color}12` }}
-        >
-          <meta.icon className="h-4 w-4" style={{ color: meta.color }} />
+    <div className="flex items-start gap-2.5 rounded-lg border border-slate-200 bg-white px-2.5 py-2">
+      <div className={cn('mt-0.5 shrink-0 rounded-md p-1.5', tintClass)}>
+        <Icon className={cn('h-4 w-4', iconClass)} />
+      </div>
+
+      <div className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <p className="text-[13px] font-medium leading-snug text-blue-900">{activity.title}</p>
+          <Badge variant={badge.variant} className="leading-none">
+            {badge.label}
+          </Badge>
         </div>
 
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-1.5 flex-wrap">
-            <p className="text-[13px] font-medium text-blue-900 truncate leading-snug">
-              {activity.title}
-            </p>
-
-            <span
-              className="text-[10px] px-1.5 py-0.5 rounded-full leading-none"
-              style={{ backgroundColor: pill.bg, color: pill.fg }}
-            >
-              {pill.label}
-            </span>
-          </div>
-
-          <p className="text-[12px] text-slate-700 mt-0.5 leading-snug line-clamp-2">
-            {activity.description}
-          </p>
-
-          {metaText && <p className="text-[11px] text-slate-700 mt-1 leading-none">{metaText}</p>}
-        </div>
+        <p className="mt-0.5 text-xs leading-snug text-slate-700">{activity.description}</p>
+        {timing && <p className="mt-1 text-xs text-slate-700">{timing}</p>}
       </div>
     </div>
   );

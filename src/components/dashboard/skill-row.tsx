@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
-import type { ReadinessSkill } from '@/types/readiness';
+import { Progress } from '@/components/ui/progress';
 import { skillMeta } from '@/lib/skill-meta';
+import type { ReadinessSkill } from '@/types/readiness';
+import { cn } from '@/utils/utils';
 
 interface SkillRowProps {
   skill: ReadinessSkill;
@@ -19,7 +21,7 @@ export default function SkillRow({ skill }: SkillRowProps) {
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2 min-w-0">
           <div className="h-7 w-7 rounded-md flex items-center justify-center bg-slate-100 shrink-0">
-            <Icon className="h-3.5 w-3.5" style={{ color: meta.color }} />
+            <Icon className={cn('h-3.5 w-3.5', meta.iconClass)} />
           </div>
 
           <p className="text-[13px] font-medium text-slate-900 truncate leading-snug">
@@ -30,12 +32,7 @@ export default function SkillRow({ skill }: SkillRowProps) {
         <span className="text-[13px] font-semibold text-slate-900 shrink-0">{skill.score}%</span>
       </div>
 
-      <div className="mt-1.5 h-1.5 w-full bg-slate-200 rounded-full overflow-hidden">
-        <div
-          className="h-full rounded-full transition-all duration-500"
-          style={{ width: `${skill.score}%`, backgroundColor: meta.color }}
-        />
-      </div>
+      <Progress value={skill.score} className="mt-1.5" barClassName={meta.barClass} />
     </Link>
   );
 }
