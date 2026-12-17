@@ -1,9 +1,11 @@
+import type { SkillId } from './readiness';
+
 export type ActivityStatus = 'recommended' | 'optional' | 'deadline';
 
 export interface Activity {
   id: string;
   title: string;
-  skill: 'academics' | 'career_skills' | 'life_skills' | 'entrepreneurship';
+  skill: SkillId;
   durationMinutes: number | null;
   status: ActivityStatus;
   dueDate: string | null;

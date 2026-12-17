@@ -5,15 +5,15 @@ const Achievements = () => {
         <h1 className="text-xl sm:text-2xl font-semibold text-blue-900 mb-6">Achievements</h1>
 
         <ul className="space-y-3">
-          <li className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 rounded-lg bg-slate-50 hover:bg-slate-100 transition cursor-pointer">
+          <li className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 rounded-lg bg-slate-50">
             <span className="font-medium text-slate-900">First Login</span>
             <span className="text-xs sm:text-sm text-slate-700 mt-1 sm:mt-0">Completed</span>
           </li>
-          <li className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 rounded-lg bg-slate-50 hover:bg-slate-100 transition cursor-pointer">
+          <li className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 rounded-lg bg-slate-50">
             <span className="font-medium text-slate-900">Completed 5 Activities</span>
             <span className="text-xs sm:text-sm text-slate-700 mt-1 sm:mt-0">In Progress</span>
           </li>
-          <li className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 rounded-lg bg-slate-50 hover:bg-slate-100 transition cursor-pointer">
+          <li className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 rounded-lg bg-slate-50">
             <span className="font-medium text-slate-900">Mastered a Skill</span>
             <span className="text-xs sm:text-sm text-slate-700 mt-1 sm:mt-0">Locked</span>
           </li>

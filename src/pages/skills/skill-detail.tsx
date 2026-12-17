@@ -4,7 +4,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { skillMeta } from '@/lib/skill-meta';
 import type { SkillId } from '@/types/readiness';
-import { cn, sortActivitiesByPriorityThenDueDate, statusLabel } from '@/utils/utils';
+import { cn, formatDueDate, sortActivitiesByPriorityThenDueDate, statusLabel } from '@/utils/utils';
 import { Badge } from '@/components/ui/badge';
 import { activities, readiness } from '@/utils/mock';
 
@@ -82,11 +82,7 @@ export default function SkillDetail() {
               {suggested.map((a) => (
                 <li
                   key={a.id}
-                  className="
-                    border border-slate-200/30 rounded-lg p-3
-                    hover:bg-slate-50 shadow-sm hover:shadow-md
-                    transition-all cursor-pointer
-                  "
+                  className="border border-slate-200/30 rounded-lg p-3 shadow-sm"
                 >
                   <p className="text-sm font-medium text-blue-900">{a.title}</p>
                   <p className="text-xs text-slate-600 mt-1">{a.description}</p>
@@ -96,7 +92,7 @@ export default function SkillDetail() {
                   )}
                   {a.dueDate && (
                     <p className="text-xs text-slate-600 mt-2">
-                      Due {new Date(a.dueDate).toLocaleDateString()}
+                      Due {formatDueDate(a.dueDate)}
                     </p>
                   )}
                 </li>

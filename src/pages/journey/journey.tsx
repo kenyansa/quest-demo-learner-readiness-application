@@ -5,15 +5,15 @@ const Journey = () => {
         <h1 className="text-xl sm:text-2xl font-semibold text-blue-900 mb-6">My Journey</h1>
 
         <ul className="space-y-3">
-          <li className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 rounded-lg bg-slate-50 hover:bg-slate-100 transition cursor-pointer">
+          <li className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 rounded-lg bg-slate-50">
             <span className="font-medium text-slate-900">Started Learning Module 1</span>
             <span className="text-xs sm:text-sm text-slate-700 mt-1 sm:mt-0">Completed</span>
           </li>
-          <li className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 rounded-lg bg-slate-50 hover:bg-slate-100 transition cursor-pointer">
+          <li className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 rounded-lg bg-slate-50">
             <span className="font-medium text-slate-900">Completed Daily Quiz</span>
             <span className="text-xs sm:text-sm text-slate-700 mt-1 sm:mt-0">In Progress</span>
           </li>
-          <li className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 rounded-lg bg-slate-50 hover:bg-slate-100 transition cursor-pointer">
+          <li className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 rounded-lg bg-slate-50">
             <span className="font-medium text-slate-900">Unlocked Skill Mastery</span>
             <span className="text-xs sm:text-sm text-slate-700 mt-1 sm:mt-0">Locked</span>
           </li>

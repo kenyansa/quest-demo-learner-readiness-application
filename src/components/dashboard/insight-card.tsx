@@ -1,36 +1,31 @@
+import { Link } from 'react-router-dom';
+import { Button } from '@/components/ui/button';
 import { iconsRecord } from '@/constants/icons-record';
+import type { ReadinessSkill } from '@/types/readiness';
 
-export default function InsightCard({ message }: { message: string }) {
+interface InsightCardProps {
+  focusSkill: ReadinessSkill;
+  message: string;
+}
+
+export default function InsightCard({ focusSkill, message }: InsightCardProps) {
   const Sparkles = iconsRecord.ai;
 
   return (
-    <div
-      className="
-        group
-        bg-blue-900 text-white
-        rounded-xl
-        p-3 md:p-4
-        cursor-pointer
-        hover:bg-blue-800
-        hover:shadow-md
-        active:translate-y-[1px] active:shadow-none
-        transition-all
-      "
-    >
+    <section className="rounded-xl bg-blue-900 p-4 text-white">
       <div className="flex items-center gap-2">
         <div className="rounded-md bg-white/15 p-1.5">
           <Sparkles className="h-4 w-4" />
         </div>
-        <p className="text-[11px] font-semibold tracking-wide uppercase">Coach insight</p>
+        <p className="text-xs font-semibold">Coach insight</p>
       </div>
 
-      <h3 className="mt-1 text-sm font-semibold leading-snug">Focus on Entrepreneurship next.</h3>
+      <h2 className="mt-2 text-sm font-semibold leading-snug">Focus on {focusSkill.label} next.</h2>
+      <p className="mt-1 text-xs leading-snug text-white/90">{message}</p>
 
-      <p className="mt-1 text-xs text-white/90 leading-snug">{message}</p>
-
-      <button className="mt-2 inline-flex items-center rounded-md bg-white/15 px-2.5 py-1 text-xs font-medium hover:bg-white/20">
-        Go to Module →
-      </button>
-    </div>
+      <Button asChild variant="secondary" size="lg" className="mt-3 w-full">
+        <Link to={`/skills/${focusSkill.id}`}>Go to {focusSkill.label}</Link>
+      </Button>
+    </section>
   );
 }
