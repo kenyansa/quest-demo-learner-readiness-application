@@ -6,8 +6,7 @@ import { computeInsights } from '@/lib/insights';
 import { activities, readiness } from '@/utils/mock';
 
 export default function Dashboard() {
-  const insights = readiness.insights ?? computeInsights(readiness.skills);
-  const focusSkill = readiness.skills.find((skill) => skill.id === insights.focusSkill);
+  const insights = computeInsights(readiness.skills);
 
   return (
     <div className="w-full max-w-[1600px] mx-auto px-4 md:px-6 xl:px-8 space-y-5">
@@ -28,7 +27,7 @@ export default function Dashboard() {
         </div>
 
         <div className="lg:col-span-4 space-y-4 min-w-0">
-          {focusSkill && <InsightCard focusSkill={focusSkill} message={insights.message} />}
+          {insights && <InsightCard focusSkill={insights.focusSkill} message={insights.message} />}
           <UpNextCard activities={activities} />
         </div>
       </div>

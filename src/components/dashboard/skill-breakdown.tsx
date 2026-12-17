@@ -13,11 +13,17 @@ export default function SkillBreakdown({ skills }: SkillBreakdownProps) {
         <p className="text-xs text-slate-500 mt-0.5">Choose a skill to see your next steps</p>
       </header>
 
-      <div className="mt-4 space-y-3">
-        {skills.map((skill) => (
-          <SkillRow key={skill.id} skill={skill} />
-        ))}
-      </div>
+      {skills.length === 0 ? (
+        <p className="mt-4 text-sm text-slate-600">Your skill scores will show up here soon.</p>
+      ) : (
+        <ul className="mt-4 space-y-3">
+          {skills.map((skill) => (
+            <li key={skill.id}>
+              <SkillRow skill={skill} />
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   );
 }

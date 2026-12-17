@@ -40,10 +40,5 @@
       "status": "needs_focus",
       "description": "Problem solving, innovation, and business thinking."
     }
-  ],
-  "insights": {
-    "strongestSkill": "academics",
-    "focusSkill": "entrepreneurship",
-    "message": "You are strongest in Academics. Focus next on Entrepreneurship to improve your overall readiness."
-  }
+  ]
 }

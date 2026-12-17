@@ -1,16 +1,22 @@
 import type { ReadinessInsights, ReadinessSkill } from '@/types/readiness';
 
-export function computeInsights(skills: ReadinessSkill[]): ReadinessInsights {
+/** Below this gap between the top and bottom scores, no single skill stands out. */
+const MIN_STANDOUT_GAP = 15;
+
+/** Returns null when there are no skills to compare. */
+export function computeInsights(skills: ReadinessSkill[]): ReadinessInsights | null {
+  if (skills.length === 0) return null;
+
   const sorted = [...skills].sort((a, b) => b.score - a.score);
-  const strongest = sorted[0];
-  const focus = sorted[sorted.length - 1];
+  const strongestSkill = sorted[0];
+  const focusSkill = sorted[sorted.length - 1];
+  const isBalanced = strongestSkill.score - focusSkill.score < MIN_STANDOUT_GAP;
 
   return {
-    strongestSkill: strongest.id,
-    focusSkill: focus.id,
-    message:
-      strongest.score - focus.score < 15
-        ? 'You’re building across multiple areas — consistent engagement will strengthen your progress.'
-        : `You're strongest in ${strongest.label}. Focus next on ${focus.label} to improve your overall readiness.`,
+    strongestSkill,
+    focusSkill,
+    message: isBalanced
+      ? 'Your skills are growing evenly. A little more practice here will lift your overall readiness.'
+      : `You are strongest in ${strongestSkill.label}. Working on ${focusSkill.label} next will lift your overall readiness.`,
   };
 }

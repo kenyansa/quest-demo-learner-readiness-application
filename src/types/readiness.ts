@@ -29,8 +29,8 @@ export interface OverallReadiness {
 }
 
 export interface ReadinessInsights {
-  strongestSkill: SkillId;
-  focusSkill: SkillId;
+  strongestSkill: ReadinessSkill;
+  focusSkill: ReadinessSkill;
   message: string;
 }
 
@@ -38,5 +38,4 @@ export interface ReadinessData {
   learner: Learner;
   overallReadiness: OverallReadiness;
   skills: ReadinessSkill[];
-  insights?: ReadinessInsights;
 }
