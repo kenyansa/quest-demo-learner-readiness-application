@@ -2,14 +2,14 @@
   "learner": {
     "id": "learner_001",
     "name": "Amani K.",
-    "level": "Level 3 (Advanced)",
-    "estimatedCompletion": "2026-11-01"
+    "grade": 9,
+    "gradeEndsOn": "2027-11-01"
   },
   "overallReadiness": {
     "score": 65,
     "status": "on_track",
     "interpretation": "You are making great progress!",
-    "description": "Your overall readiness score indicates you are well-prepared for academic challenges. Continued engagement with career and entrepreneurship skills will help balance your profile."
+    "description": "You are doing well in Academics. Building your career and entrepreneurship skills will help you feel ready for senior school."
   },
   "skills": [
     {

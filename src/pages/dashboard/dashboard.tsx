@@ -16,13 +16,13 @@ export default function Dashboard() {
         </h1>
 
         <p className="text-[13px] text-slate-500">
-          Your latest readiness breakdown for university and beyond.
+          See how ready you are for what comes next.
         </p>
       </header>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         <div className="lg:col-span-8 space-y-4 min-w-0">
-          <ReadinessCard overall={readiness.overallReadiness} />
+          <ReadinessCard learner={readiness.learner} overall={readiness.overallReadiness} />
           <SkillBreakdown skills={readiness.skills} />
         </div>
 

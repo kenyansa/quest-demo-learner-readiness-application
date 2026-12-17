@@ -10,16 +10,20 @@ export interface ReadinessSkill {
   description: string;
 }
 
+export type OverallStatus = 'on_track' | 'at_risk';
+
+export type GradeLevel = 7 | 8 | 9 | 10 | 11 | 12;
+
 export interface Learner {
   id: string;
   name: string;
-  level: string;
-  estimatedCompletion: string;
+  grade: GradeLevel;
+  gradeEndsOn: string;
 }
 
 export interface OverallReadiness {
   score: number;
-  status: 'on_track' | 'at_risk';
+  status: OverallStatus;
   interpretation: string;
   description: string;
 }

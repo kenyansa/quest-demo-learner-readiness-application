@@ -4,7 +4,6 @@ export function cn(...classes: Array<string | undefined | null | false>) {
   return classes.filter(Boolean).join(' ');
 }
 
-
 export function statusLabel(status: string) {
   switch (status) {
     case 'strong':
@@ -45,7 +44,19 @@ export function sortActivitiesByPriorityThenDueDate(a: Activity, b: Activity) {
   return a.title.localeCompare(b.title);
 }
 
+// Dates in the JSON have no time, so format them in UTC to avoid showing the day before.
 export function formatDueDate(iso: string) {
-  const d = new Date(iso);
-  return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+  return new Date(iso).toLocaleDateString('en-KE', {
+    day: 'numeric',
+    month: 'short',
+    timeZone: 'UTC',
+  });
+}
+
+export function formatMonthYear(iso: string) {
+  return new Date(iso).toLocaleDateString('en-KE', {
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
 }
