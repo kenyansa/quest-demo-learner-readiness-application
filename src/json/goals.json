@@ -1,0 +1,28 @@
+{
+  "goals": [
+    {
+      "id": "university",
+      "label": "Go to university",
+      "shortLabel": "university",
+      "targets": { "academics": 85, "career_skills": 60, "life_skills": 75, "entrepreneurship": 50 }
+    },
+    {
+      "id": "tvet",
+      "label": "Go to technical college",
+      "shortLabel": "technical college",
+      "targets": { "academics": 60, "career_skills": 75, "life_skills": 70, "entrepreneurship": 60 }
+    },
+    {
+      "id": "work",
+      "label": "Find a job",
+      "shortLabel": "work",
+      "targets": { "academics": 55, "career_skills": 80, "life_skills": 80, "entrepreneurship": 50 }
+    },
+    {
+      "id": "business",
+      "label": "Start a business",
+      "shortLabel": "business",
+      "targets": { "academics": 60, "career_skills": 70, "life_skills": 75, "entrepreneurship": 80 }
+    }
+  ]
+}

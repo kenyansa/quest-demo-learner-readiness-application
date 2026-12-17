@@ -1,13 +1,18 @@
-export type SkillStatus = 'strong' | 'building' | 'on_track' | 'needs_focus';
+import type { GoalId } from './goal';
 
 export type SkillId = 'academics' | 'career_skills' | 'life_skills' | 'entrepreneurship';
+
+export interface SkillArea {
+  label: string;
+  score: number;
+}
 
 export interface ReadinessSkill {
   id: SkillId;
   label: string;
   score: number;
-  status: SkillStatus;
   description: string;
+  areas: SkillArea[];
 }
 
 export type OverallStatus = 'on_track' | 'at_risk';
@@ -19,6 +24,8 @@ export interface Learner {
   name: string;
   grade: GradeLevel;
   gradeEndsOn: string;
+  /** The goal shown until the learner picks their own. */
+  goalId: GoalId;
 }
 
 export interface OverallReadiness {
@@ -26,12 +33,6 @@ export interface OverallReadiness {
   status: OverallStatus;
   interpretation: string;
   description: string;
-}
-
-export interface ReadinessInsights {
-  strongestSkill: ReadinessSkill;
-  focusSkill: ReadinessSkill;
-  message: string;
 }
 
 export interface ReadinessData {

@@ -2,39 +2,120 @@
   "activities": [
     {
       "id": "activity_101",
-      "title": "Business Model Canvas",
+      "title": "Sketch a Business on One Page",
       "skill": "entrepreneurship",
-      "durationMinutes": 15,
-      "status": "recommended",
+      "durationMinutes": 30,
       "dueDate": null,
-      "description": "Learn how to map out a simple business idea using the Business Model Canvas."
+      "description": "Turn one idea into a simple plan you can explain to anyone.",
+      "steps": [
+        "Write down one problem people around you have.",
+        "Say who has it and how you would solve it.",
+        "List what it would cost and what you would charge."
+      ]
     },
     {
       "id": "activity_102",
-      "title": "Networking Basics",
+      "title": "Introduce Yourself in 30 Seconds",
       "skill": "career_skills",
       "durationMinutes": 10,
-      "status": "optional",
       "dueDate": null,
-      "description": "Understand how to introduce yourself and build meaningful connections."
+      "description": "Be ready when someone asks, “So, what do you do?”",
+      "steps": [
+        "Write your name, what you enjoy and what you want to do next.",
+        "Say it out loud three times without reading.",
+        "Try it on a friend and ask what they remember."
+      ]
     },
     {
       "id": "activity_103",
-      "title": "Shortlist Your University Courses",
-      "skill": "academics",
-      "durationMinutes": null,
-      "status": "deadline",
+      "title": "Hand In Your Career Plan",
+      "skill": "career_skills",
+      "durationMinutes": 45,
       "dueDate": "2027-02-26",
-      "description": "Pick three courses you would enjoy, check their entry requirements, and share them with your teacher."
+      "description": "One page on where you want to go after school and how you will get there.",
+      "steps": [
+        "Describe what you want to do after school.",
+        "List three things you need to get there.",
+        "Ask a parent or teacher to read it, then hand it in."
+      ]
     },
     {
       "id": "activity_104",
       "title": "Plan Your Study Week",
       "skill": "life_skills",
       "durationMinutes": 20,
-      "status": "optional",
       "dueDate": null,
-      "description": "Set up a simple weekly timetable that balances study, rest and chores."
+      "description": "Make time for study, rest and chores before the week fills up.",
+      "steps": [
+        "Write down the hours you cannot change, such as school and chores.",
+        "Add three short study blocks in your best hours.",
+        "Keep one evening free."
+      ]
+    },
+    {
+      "id": "activity_105",
+      "title": "Test Yourself on One Topic",
+      "skill": "academics",
+      "durationMinutes": 25,
+      "dueDate": null,
+      "description": "Finding out what you forgot is faster than rereading your notes.",
+      "steps": [
+        "Pick a topic from last week and close your book.",
+        "Write everything you remember in ten minutes.",
+        "Check your notes and mark what you missed."
+      ]
+    },
+    {
+      "id": "activity_106",
+      "title": "Teach a Hard Topic to a Friend",
+      "skill": "academics",
+      "durationMinutes": 20,
+      "dueDate": null,
+      "description": "If you can explain it simply, you know it.",
+      "steps": [
+        "Choose the topic you find hardest this week.",
+        "Explain it to a friend without using your notes.",
+        "Look up every question you could not answer."
+      ]
+    },
+    {
+      "id": "activity_107",
+      "title": "Write Your First CV",
+      "skill": "career_skills",
+      "durationMinutes": 30,
+      "dueDate": null,
+      "description": "You have more to include than you think.",
+      "steps": [
+        "List your school, clubs, chores and any paid or unpaid work.",
+        "Write one line on what each taught you.",
+        "Keep it to one page and ask someone to check the spelling."
+      ]
+    },
+    {
+      "id": "activity_108",
+      "title": "Track Your Spending for a Week",
+      "skill": "life_skills",
+      "durationMinutes": 10,
+      "dueDate": null,
+      "description": "See where your money goes, even if it is only bus fare and snacks.",
+      "steps": [
+        "Write down every shilling you spend for seven days.",
+        "Group it into needs and wants.",
+        "Pick one thing to spend less on next week."
+      ]
+    },
+    {
+      "id": "activity_109",
+      "title": "Ask Five People About a Problem",
+      "skill": "entrepreneurship",
+      "durationMinutes": 25,
+      "dueDate": null,
+      "description": "Good ideas start with listening.",
+      "steps": [
+        "Choose a problem you have noticed at school or at home.",
+        "Ask five people how they deal with it now.",
+        "Write down what surprised you."
+      ]
     }
   ]
 }

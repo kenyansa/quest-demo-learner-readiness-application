@@ -1,21 +1,24 @@
 # Quest Learner Readiness Application
 
-A **mobile-first React + TypeScript dashboard** that visualizes learner readiness, activities, and rule-based insights using structured dummy data.
+A **mobile-first React + TypeScript dashboard** that visualizes learner readiness, activities, and a goal-based plan using structured dummy data.
 
 ---
 
 ## Features Overview
 
-- Readiness dashboard with score visualization and progress messaging
-- Skill breakdown with a score and status for each skill, sortable by strongest or focus first
-- Coach insight that links to the skill to focus on next
-- School grade and stage (for example, Grade 11, senior school)
-- “Up next” recommendations and a full activities list, with overdue deadlines marked
+The app answers four questions, in this order:
+
+1. **How ready am I?** An overall score in plain words.
+2. **Ready for what?** The learner picks a goal: university, technical college, a job or a business. Each goal has its own target for every skill.
+3. **What should I do next?** One activity with clear steps, chosen from the skill furthest from its target.
+4. **Where am I strong, and where can I grow?** Every skill against its target, with a page showing what makes up the score.
+
+Also included:
+
+- Readiness compass: one quadrant per skill, with a line marking the goal
+- Activities with steps, deadlines, "mark as done" and undo
+- The goal and finished activities are remembered on the device
 - Keyboard and screen reader support, and reduced motion when the device asks for it
-- Centralized icon system
-- Modular UI components with clear separation of concerns
-- Mobile-first layout with responsive extension points
-- Typed dummy data simulating real API responses
 
 ---
 
@@ -71,7 +74,7 @@ npm run build
 
 ▶️ [Watch the 5 minute Loom walkthrough](https://www.loom.com/share/f481e7981d5745219f4f9cfd664a9a17)
 
-The video shows an earlier version. Since then, levels became school grades, the Journey and Achievements placeholders were removed, and the Activities page, skill status labels and sorting were added.
+The video shows an earlier version, before goals, the readiness compass and activity steps were added.
 
 ## UI & Component Architecture
 
@@ -82,11 +85,12 @@ These components are style-driven and shared across the application to ensure vi
 
 ### Dashboard Components (`components/dashboard`)
 
-Feature-level components responsible for composing UI primitives into meaningful dashboard sections:
+Feature-level components that build the dashboard from the primitives:
 
-- **Cards**: Readiness summary, coach insight, and “Up next”
-- **Skills**: Skill breakdown and per-skill rows
-- Supporting visual components such as progress rings and contextual messages
+- **Readiness hero**: the score, the goal picker and the readiness compass
+- **Next move**: the focus skill and one activity
+- **Skill breakdown**: each skill against its target
+- **Activity card and list**: shared by the dashboard, activities and skill pages
 
 ### Layouts (`layouts`)
 
@@ -117,21 +121,20 @@ Centralized routing configuration using React Router, including a fallback **Not
 
 Located in `src/json/`:
 
-- `readiness.json` – readiness scores and skill metrics
-- `activities.json` – recommended, optional and deadline activities
-
-The learner's grade is a number from 7 to 12. `lib/grade.ts` turns it into a label and school stage:
+- `readiness.json` – the learner, overall score, and each skill with the areas behind its score
+- `goals.json` – the goals and their target for each skill
+- `activities.json` – activities with steps. One with a `dueDate` is a deadline
 
 ```json
 {
-  "learner": {
-    "id": "learner_001",
-    "name": "Amani K.",
-    "grade": 11,
-    "gradeEndsOn": "2027-11-01"
-  }
+  "id": "work",
+  "label": "Find a job",
+  "shortLabel": "work",
+  "targets": { "academics": 55, "career_skills": 80, "life_skills": 80, "entrepreneurship": 50 }
 }
 ```
+
+The targets are sample values, not official entry requirements. Tests check that area scores average to the skill score, and skill scores to the overall score.
 
 ### Usage Pattern
 
@@ -141,21 +144,20 @@ The learner's grade is a number from 7 to 12. `lib/grade.ts` turns it into a lab
 
 ## Business Logic & Utilities
 
-### Insights Computation (`lib/insights.ts`)
+Pure functions in `lib/`, each with unit tests:
 
-Encapsulates derived logic away from UI components:
+- `goal-fit.ts` compares skills with the goal. The focus skill has the widest gap, and the lowest score breaks a tie.
+- `activities.ts` puts each activity in one group: deadlines, picked for your goal, more to try, or done.
+- `persistent-store.ts` keeps a small value in `localStorage`. It ignores invalid data and still works when storage is blocked.
 
-- Finds the strongest skill and the skill to focus on next
-- Writes the message from the gap between them, with a different message when scores are within 15 points
-- Returns nothing when there are no skills, and the card is hidden
-
-This approach keeps components declarative and makes the logic easily testable or replaceable with server-side insights.
+Statuses such as "On target" are worked out from scores and never stored, so they cannot disagree with the data.
 
 ---
 
 ## Styling
 
 - Tailwind CSS with a global stylesheet (`globals.css`)
+- Headings use Bricolage Grotesque, self-hosted under the SIL Open Font License
 - Brand colours defined once as theme tokens in its `@theme` block
 - Neutral background color and full-height layout
 - Mobile-first styling approach with responsive breakpoints
@@ -168,15 +170,15 @@ This approach keeps components declarative and makes the logic easily testable o
 
 - Data structure is stable and controlled
 - Single-user context (no authentication or authorization)
-- Client-side computation is sufficient for insights
+- Client-side computation is sufficient for comparing skills with goals
 
 ### Trade-offs
 
-- No global state management library (kept intentionally lightweight)
-- No real backend or persistence layer
+- No state management library. Two small stores use React's `useSyncExternalStore`
+- No backend. The goal and finished activities live in `localStorage`, so they stay on one device
 - Minimal animation to prioritize clarity and maintainability
 - CSS and SVG instead of a chart library, because there is one snapshot of four scores
-- Skill and overall statuses come from the JSON, as they would from an API, and are not recalculated from scores
+- Finishing an activity does not change a score, because scores come from the school
 
 ---
 
@@ -206,7 +208,7 @@ This approach keeps components declarative and makes the logic easily testable o
 
 - Prioritized clarity, scalability, and maintainability over premature complexity
 - Separated UI primitives from feature-level components to encourage reuse and consistent styling
-- Extracted business logic (e.g. insight computation) into utility modules to keep components declarative
+- Extracted business logic (e.g. comparing skills with a goal) into utility modules to keep components declarative
 - Clearly delineated layouts, pages, and routing to mirror real-world application scaling
 - Chose patterns that support team growth and feature expansion while remaining appropriate for the interview scope
 

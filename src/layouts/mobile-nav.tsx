@@ -16,7 +16,7 @@ export default function MobileNav() {
               className={({ isActive }) =>
                 cn(
                   'flex flex-col items-center justify-center px-3 py-2 text-xs transition',
-                  isActive ? 'font-medium text-blue-900' : 'text-slate-600 hover:text-blue-900'
+                  isActive ? 'font-medium text-navy' : 'text-slate-600 hover:text-navy'
                 )
               }
             >

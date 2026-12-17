@@ -1,44 +1,38 @@
 import { Link } from 'react-router-dom';
-import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
+import type { SkillFit } from '@/lib/goal-fit';
 import { skillMeta } from '@/lib/skill-meta';
-import { skillStatus } from '@/lib/skill-status';
-import type { ReadinessSkill } from '@/types/readiness';
 import { cn } from '@/utils/utils';
+import FitBadge from './fit-badge';
 
-interface SkillRowProps {
-  skill: ReadinessSkill;
-}
-
-export default function SkillRow({ skill }: SkillRowProps) {
-  const meta = skillMeta[skill.id];
-  const status = skillStatus[skill.status];
-  const Icon = meta.icon;
+export default function SkillRow({ fit }: { fit: SkillFit }) {
+  const { skill, target, gap, isOnTarget } = fit;
+  const { icon: Icon, iconClass, tintClass } = skillMeta[skill.id];
 
   return (
     <Link
       to={`/skills/${skill.id}`}
-      className="block rounded-lg px-2.5 py-2 hover:bg-slate-50 transition"
+      className="-mx-2 block rounded-lg p-2 transition hover:bg-slate-50"
     >
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2 min-w-0">
-          <div className="h-7 w-7 rounded-md flex items-center justify-center bg-slate-100 shrink-0">
-            <Icon className={cn('h-3.5 w-3.5', meta.iconClass)} />
-          </div>
-
-          <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-            <p className="text-[13px] font-medium leading-snug text-slate-900">{skill.label}</p>
-            <Badge variant={status.variant}>{status.label}</Badge>
-          </div>
+      <div className="flex items-center gap-3">
+        <span className={cn('shrink-0 rounded-lg p-2', tintClass)}>
+          <Icon className={cn('h-4 w-4', iconClass)} aria-hidden />
+        </span>
+        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1">
+          <p className="text-sm font-medium text-slate-900">{skill.label}</p>
+          <FitBadge gap={gap} />
         </div>
-
-        <span className="shrink-0 text-[13px] font-semibold text-slate-900">{skill.score}%</span>
+        <p className="shrink-0 text-right text-sm font-semibold text-slate-900">
+          {skill.score}%
+          <span className="block text-xs font-normal text-slate-600">goal {target}%</span>
+        </p>
       </div>
 
       <Progress
         value={skill.score}
-        className="mt-1.5"
-        barClassName={meta.barClass}
+        target={target}
+        className="mt-3"
+        barClassName={isOnTarget ? 'bg-emerald-600' : 'bg-navy'}
         aria-hidden
       />
     </Link>

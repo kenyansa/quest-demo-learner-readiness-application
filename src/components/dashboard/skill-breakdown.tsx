@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { sortSkills, type SkillOrder } from '@/lib/sort-skills';
-import type { ReadinessSkill } from '@/types/readiness';
+import { sortFits, type SkillFit, type SkillOrder } from '@/lib/goal-fit';
 import { cn } from '@/utils/utils';
 import SkillRow from './skill-row';
 
@@ -10,20 +9,20 @@ const orderOptions: { value: SkillOrder; label: string }[] = [
 ];
 
 interface SkillBreakdownProps {
-  skills: ReadinessSkill[];
+  fits: SkillFit[];
 }
 
-export default function SkillBreakdown({ skills }: SkillBreakdownProps) {
+export default function SkillBreakdown({ fits }: SkillBreakdownProps) {
   const [order, setOrder] = useState<SkillOrder>('strongest');
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm md:p-5">
+    <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
       <header>
-        <h2 className="text-sm font-semibold text-slate-900">Your strengths and growth areas</h2>
-        <p className="mt-0.5 text-xs text-slate-500">Choose a skill to see your next steps</p>
+        <h2 className="text-xl font-bold text-navy">Your strengths and growth areas</h2>
+        <p className="mt-1 text-sm text-slate-700">The dark marker shows your goal. Choose a skill to look closer.</p>
       </header>
 
-      {skills.length === 0 ? (
+      {fits.length === 0 ? (
         <p className="mt-4 text-sm text-slate-600">Your skill scores will show up here soon.</p>
       ) : (
         <>
@@ -41,8 +40,8 @@ export default function SkillBreakdown({ skills }: SkillBreakdownProps) {
                 className={cn(
                   'min-h-11 flex-1 whitespace-nowrap rounded-md px-4 text-xs font-medium transition',
                   order === value
-                    ? 'bg-white text-blue-900 shadow-sm'
-                    : 'text-slate-600 hover:text-blue-900'
+                    ? 'bg-white text-navy shadow-sm'
+                    : 'text-slate-600 hover:text-navy'
                 )}
               >
                 {label}
@@ -50,10 +49,10 @@ export default function SkillBreakdown({ skills }: SkillBreakdownProps) {
             ))}
           </div>
 
-          <ul className="mt-3 space-y-3">
-            {sortSkills(skills, order).map((skill) => (
-              <li key={skill.id}>
-                <SkillRow skill={skill} />
+          <ul className="mt-4 space-y-4">
+            {sortFits(fits, order).map((fit) => (
+              <li key={fit.skill.id}>
+                <SkillRow fit={fit} />
               </li>
             ))}
           </ul>

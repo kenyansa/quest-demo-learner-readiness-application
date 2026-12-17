@@ -3,7 +3,8 @@
     "id": "learner_001",
     "name": "Amani K.",
     "grade": 11,
-    "gradeEndsOn": "2027-11-01"
+    "gradeEndsOn": "2027-11-01",
+    "goalId": "university"
   },
   "overallReadiness": {
     "score": 65,
@@ -16,29 +17,81 @@
       "id": "academics",
       "label": "Academics",
       "score": 80,
-      "status": "strong",
-      "description": "Subject mastery, study habits, and academic discipline."
+      "description": "Subject mastery, study habits, and academic discipline.",
+      "areas": [
+        {
+          "label": "Subject mastery",
+          "score": 86
+        },
+        {
+          "label": "Study habits",
+          "score": 74
+        },
+        {
+          "label": "Academic discipline",
+          "score": 80
+        }
+      ]
     },
     {
       "id": "career_skills",
       "label": "Career Skills",
       "score": 60,
-      "status": "building",
-      "description": "Communication, teamwork, and workplace readiness."
+      "description": "Communication, teamwork, and workplace readiness.",
+      "areas": [
+        {
+          "label": "Communication",
+          "score": 64
+        },
+        {
+          "label": "Teamwork",
+          "score": 66
+        },
+        {
+          "label": "Workplace readiness",
+          "score": 50
+        }
+      ]
     },
     {
       "id": "life_skills",
       "label": "Life Skills",
       "score": 70,
-      "status": "on_track",
-      "description": "Personal responsibility, self-management, and resilience."
+      "description": "Personal responsibility, self-management, and resilience.",
+      "areas": [
+        {
+          "label": "Personal responsibility",
+          "score": 76
+        },
+        {
+          "label": "Self-management",
+          "score": 62
+        },
+        {
+          "label": "Resilience",
+          "score": 72
+        }
+      ]
     },
     {
       "id": "entrepreneurship",
       "label": "Entrepreneurship",
       "score": 50,
-      "status": "needs_focus",
-      "description": "Problem solving, innovation, and business thinking."
+      "description": "Problem solving, innovation, and business thinking.",
+      "areas": [
+        {
+          "label": "Problem solving",
+          "score": 60
+        },
+        {
+          "label": "Innovation",
+          "score": 48
+        },
+        {
+          "label": "Business thinking",
+          "score": 42
+        }
+      ]
     }
   ]
 }

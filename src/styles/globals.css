@@ -1,6 +1,14 @@
 @import 'tailwindcss';
 
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('../assets/fonts/bricolage-grotesque.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
 @theme {
+  --font-heading: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
   --color-navy: #1c2f5e;
   --color-navy-light: #5e78a8;
   --color-bright-yellow: #ffd400;
@@ -12,6 +20,7 @@
   --color-success-green: #22c55e;
   --color-warning-orange: #f59e0b;
   --color-danger-red: #ef4444;
+  --color-compass-growing: #8fa3c8;
 }
 
 html,
@@ -23,8 +32,14 @@ body {
 }
 
 @layer base {
+  h1,
+  h2 {
+    font-family: var(--font-heading);
+    text-wrap: balance;
+  }
+
   :focus-visible {
-    outline: 2px solid var(--color-blue-900);
+    outline: 2px solid var(--color-navy);
     outline-offset: 2px;
   }
 }

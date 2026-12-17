@@ -5,7 +5,6 @@ interface SkillMeta {
   icon: IconType;
   iconClass: string;
   tintClass: string;
-  barClass: string;
 }
 
 // Class names are written out in full so Tailwind can find them.
@@ -14,24 +13,20 @@ export const skillMeta: Record<SkillId, SkillMeta> = {
     icon: iconsRecord.academics,
     iconClass: 'text-navy',
     tintClass: 'bg-navy/10',
-    barClass: 'bg-navy',
   },
   career_skills: {
     icon: iconsRecord.career_skills,
     iconClass: 'text-magenta-pink',
     tintClass: 'bg-magenta-pink/10',
-    barClass: 'bg-magenta-pink',
   },
   life_skills: {
     icon: iconsRecord.life_skills,
-    iconClass: 'text-success-green',
+    iconClass: 'text-emerald-600',
     tintClass: 'bg-success-green/10',
-    barClass: 'bg-success-green',
   },
   entrepreneurship: {
     icon: iconsRecord.entrepreneurship,
-    iconClass: 'text-warning-orange',
+    iconClass: 'text-amber-600',
     tintClass: 'bg-warning-orange/10',
-    barClass: 'bg-warning-orange',
   },
 };
