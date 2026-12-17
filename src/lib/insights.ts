@@ -1,4 +1,4 @@
-import type { ReadinessInsights, ReadinessSkill } from '../types/readiness';
+import type { ReadinessInsights, ReadinessSkill } from '@/types/readiness';
 
 export function computeInsights(skills: ReadinessSkill[]): ReadinessInsights {
   const sorted = [...skills].sort((a, b) => b.score - a.score);

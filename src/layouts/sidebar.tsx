@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { iconsRecord } from '../constants/icons-record';
+import { iconsRecord } from '@/constants/icons-record';
 
 const navItems = [
   { label: 'Dashboard', to: '/', icon: iconsRecord.dashboard },

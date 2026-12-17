@@ -1,6 +1,6 @@
-import { iconsRecord } from '../../../constants/icons-record';
+import { iconsRecord } from '@/constants/icons-record';
 
-export default function AiInsightCard({ message }: { message: string }) {
+export default function InsightCard({ message }: { message: string }) {
   const Sparkles = iconsRecord.ai;
 
   return (
@@ -21,7 +21,7 @@ export default function AiInsightCard({ message }: { message: string }) {
         <div className="rounded-md bg-white/15 p-1.5">
           <Sparkles className="h-4 w-4" />
         </div>
-        <p className="text-[11px] font-semibold tracking-wide uppercase">AI Coach Insight</p>
+        <p className="text-[11px] font-semibold tracking-wide uppercase">Coach insight</p>
       </div>
 
       <h3 className="mt-1 text-sm font-semibold leading-snug">Focus on Entrepreneurship next.</h3>

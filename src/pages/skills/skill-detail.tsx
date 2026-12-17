@@ -1,12 +1,12 @@
 import { Link, useParams } from 'react-router-dom';
-import { Button } from '../../components/ui/button';
-import { Card, CardContent } from '../../components/ui/card';
-import { Progress } from '../../components/ui/progress';
-import { skillMeta } from '../../lib/skill-meta';
-import type { SkillId } from '../../types/readiness';
-import { sortActivitiesByPriorityThenDueDate, statusLabel } from '../../utils/utils';
-import { Badge } from '../../components/ui/badge';
-import { activities, readiness } from '../../utils/mock';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import { Progress } from '@/components/ui/progress';
+import { skillMeta } from '@/lib/skill-meta';
+import type { SkillId } from '@/types/readiness';
+import { sortActivitiesByPriorityThenDueDate, statusLabel } from '@/utils/utils';
+import { Badge } from '@/components/ui/badge';
+import { activities, readiness } from '@/utils/mock';
 
 export default function SkillDetail() {
   const { skillId } = useParams();

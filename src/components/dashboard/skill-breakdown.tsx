@@ -1,5 +1,5 @@
 import SkillRow from './skill-row';
-import type { ReadinessSkill } from '../../../types/readiness';
+import type { ReadinessSkill } from '@/types/readiness';
 
 interface SkillBreakdownProps {
   skills: ReadinessSkill[];

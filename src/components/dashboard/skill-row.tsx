@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import type { ReadinessSkill } from '../../../types/readiness';
-import { skillMeta } from '../../../lib/skill-meta';
+import type { ReadinessSkill } from '@/types/readiness';
+import { skillMeta } from '@/lib/skill-meta';
 
 interface SkillRowProps {
   skill: ReadinessSkill;

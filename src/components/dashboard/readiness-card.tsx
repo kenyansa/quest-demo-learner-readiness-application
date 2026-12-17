@@ -1,7 +1,7 @@
-import TrendWave from '../../../assets/icons/Trendwave';
-import type { OverallReadiness } from '../../../types/readiness';
-import ProgressMessage from '../progress-message';
-import ReadinessRing from '../readiness-ring';
+import TrendWave from '@/assets/icons/trend-wave';
+import type { OverallReadiness } from '@/types/readiness';
+import ProgressMessage from './progress-message';
+import ReadinessRing from './readiness-ring';
 
 interface ReadinessCardProps {
   overall: OverallReadiness;

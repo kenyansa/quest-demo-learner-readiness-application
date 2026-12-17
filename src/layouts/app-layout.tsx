@@ -1,7 +1,7 @@
 import { Outlet, useNavigate } from 'react-router-dom';
 import MobileNav from './mobile-nav';
 
-import { readiness } from '../utils/mock';
+import { readiness } from '@/utils/mock';
 import Topbar from './topbar';
 import Sidebar from './sidebar';
 

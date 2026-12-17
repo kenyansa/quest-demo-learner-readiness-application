@@ -1,4 +1,4 @@
-import { iconsRecord } from '../constants/icons-record';
+import { iconsRecord } from '@/constants/icons-record';
 import { colorPalette } from './color-palette';
 
 export const skillMeta = {

@@ -1,7 +1,7 @@
-import type { Activity } from '../../types/activity';
-import { skillMeta } from '../../lib/skill-meta';
-import { colorPalette } from '../../lib/color-palette';
-import { formatDueDate } from '../../utils/utils';
+import type { Activity } from '@/types/activity';
+import { skillMeta } from '@/lib/skill-meta';
+import { colorPalette } from '@/lib/color-palette';
+import { formatDueDate } from '@/utils/utils';
 
 function getPill(activity: Activity) {
   if (activity.status === 'deadline') {

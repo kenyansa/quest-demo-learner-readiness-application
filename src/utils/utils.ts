@@ -1,4 +1,4 @@
-import type { Activity } from "../types/activity";
+import type { Activity } from '@/types/activity';
 
 export function cn(...classes: Array<string | undefined | null | false>) {
   return classes.filter(Boolean).join(' ');

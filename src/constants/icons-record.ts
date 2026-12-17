@@ -14,7 +14,7 @@ import {
   Clock,
   ArrowRight,
 } from 'lucide-react';
-import TrendWave from '../assets/icons/Trendwave';
+import TrendWave from '@/assets/icons/trend-wave';
 
 export type IconType = ComponentType<SVGProps<SVGSVGElement>>;
 

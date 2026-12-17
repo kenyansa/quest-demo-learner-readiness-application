@@ -1,9 +1,9 @@
-import AiInsightCard from '../../components/dashboard/cards/aiInsight-card';
-import ReadinessCard from '../../components/dashboard/cards/readiness-card';
-import UpNextCard from '../../components/dashboard/cards/up-next-card';
-import SkillBreakdown from '../../components/dashboard/skill/skill-breakdown';
-import { computeInsights } from '../../lib/insights';
-import { activities, readiness } from '../../utils/mock';
+import InsightCard from '@/components/dashboard/insight-card';
+import ReadinessCard from '@/components/dashboard/readiness-card';
+import UpNextCard from '@/components/dashboard/up-next-card';
+import SkillBreakdown from '@/components/dashboard/skill-breakdown';
+import { computeInsights } from '@/lib/insights';
+import { activities, readiness } from '@/utils/mock';
 
 export default function Dashboard() {
   const insights = readiness.insights ?? computeInsights(readiness.skills);
@@ -27,7 +27,7 @@ export default function Dashboard() {
         </div>
 
         <div className="lg:col-span-4 space-y-4 min-w-0">
-          <AiInsightCard message={insights.message} />
+          <InsightCard message={insights.message} />
           <UpNextCard activities={activities} />
         </div>
       </div>
