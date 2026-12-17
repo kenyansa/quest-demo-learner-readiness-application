@@ -4,21 +4,6 @@ export function cn(...classes: Array<string | undefined | null | false>) {
   return classes.filter(Boolean).join(' ');
 }
 
-export function statusLabel(status: string) {
-  switch (status) {
-    case 'strong':
-      return 'Strong';
-    case 'building':
-      return 'Building';
-    case 'needs_focus':
-      return 'Needs focus';
-    case 'on_track':
-      return 'On track';
-    default:
-      return 'In progress';
-  }
-}
-
 function getStatusPriority(activity: Activity) {
   if (activity.status === 'deadline') return 0;
   if (activity.status === 'recommended') return 1;

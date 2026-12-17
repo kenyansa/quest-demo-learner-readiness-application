@@ -3,8 +3,9 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { skillMeta } from '@/lib/skill-meta';
+import { skillStatus } from '@/lib/skill-status';
 import type { SkillId } from '@/types/readiness';
-import { cn, formatDueDate, isOverdue, sortActivitiesByPriorityThenDueDate, statusLabel } from '@/utils/utils';
+import { cn, formatDueDate, isOverdue, sortActivitiesByPriorityThenDueDate } from '@/utils/utils';
 import { Badge } from '@/components/ui/badge';
 import { activities, readiness } from '@/utils/mock';
 
@@ -33,6 +34,7 @@ export default function SkillDetail() {
   }
 
   const meta = skillMeta[skill.id];
+  const status = skillStatus[skill.status];
   const Icon = meta.icon;
 
   const suggested = activities
@@ -57,11 +59,13 @@ export default function SkillDetail() {
 
               <div>
                 <p className="text-sm font-medium text-blue-900">{skill.label}</p>
-                <p className="text-xs text-slate-600">{statusLabel(skill.status)}</p>
+                <Badge variant={status.variant} className="mt-1">
+                  {status.label}
+                </Badge>
               </div>
             </div>
 
-            <Badge className="text-xs">{skill.score}%</Badge>
+            <p className="text-lg font-semibold text-slate-900">{skill.score}%</p>
           </div>
 
           <div className="space-y-2">

@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
+import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { skillMeta } from '@/lib/skill-meta';
+import { skillStatus } from '@/lib/skill-status';
 import type { ReadinessSkill } from '@/types/readiness';
 import { cn } from '@/utils/utils';
 
@@ -10,6 +12,7 @@ interface SkillRowProps {
 
 export default function SkillRow({ skill }: SkillRowProps) {
   const meta = skillMeta[skill.id];
+  const status = skillStatus[skill.status];
   const Icon = meta.icon;
 
   return (
@@ -29,7 +32,12 @@ export default function SkillRow({ skill }: SkillRowProps) {
           </p>
         </div>
 
-        <span className="text-[13px] font-semibold text-slate-900 shrink-0">{skill.score}%</span>
+        <div className="flex shrink-0 items-center gap-2">
+          <Badge variant={status.variant}>{status.label}</Badge>
+          <span className="w-9 text-right text-[13px] font-semibold text-slate-900">
+            {skill.score}%
+          </span>
+        </div>
       </div>
 
       <Progress value={skill.score} className="mt-1.5" barClassName={meta.barClass} />
