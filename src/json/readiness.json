@@ -2,14 +2,14 @@
   "learner": {
     "id": "learner_001",
     "name": "Amani K.",
-    "grade": 9,
+    "grade": 11,
     "gradeEndsOn": "2027-11-01"
   },
   "overallReadiness": {
     "score": 65,
     "status": "on_track",
     "interpretation": "You are making great progress!",
-    "description": "You are doing well in Academics. Building your career and entrepreneurship skills will help you feel ready for senior school."
+    "description": "You have a solid base to build on. Keep working on your growth areas to feel ready for life after school."
   },
   "skills": [
     {

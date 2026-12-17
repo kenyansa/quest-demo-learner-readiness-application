@@ -9,7 +9,7 @@ A **mobile-first React + TypeScript dashboard** that visualizes learner readines
 - Readiness dashboard with score visualization and progress messaging
 - Skill breakdown with per-skill scoring
 - Coach insight that links to the skill to focus on next
-- School grade and stage (for example, Grade 9, junior school)
+- School grade and stage (for example, Grade 11, senior school)
 - “Up next” recommendations and a full activities list
 - Centralized icon system
 - Modular UI components with clear separation of concerns
@@ -115,7 +115,7 @@ The learner's grade is a number from 7 to 12. `lib/grade.ts` turns it into a lab
   "learner": {
     "id": "learner_001",
     "name": "Amani K.",
-    "grade": 9,
+    "grade": 11,
     "gradeEndsOn": "2027-11-01"
   }
 }
