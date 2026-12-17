@@ -26,17 +26,13 @@ export default function SkillRow({ skill }: SkillRowProps) {
             <Icon className={cn('h-3.5 w-3.5', meta.iconClass)} />
           </div>
 
-          <p className="text-[13px] font-medium text-slate-900 truncate leading-snug">
-            {skill.label}
-          </p>
+          <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+            <p className="text-[13px] font-medium leading-snug text-slate-900">{skill.label}</p>
+            <Badge variant={status.variant}>{status.label}</Badge>
+          </div>
         </div>
 
-        <div className="flex shrink-0 items-center gap-2">
-          <Badge variant={status.variant}>{status.label}</Badge>
-          <span className="w-9 text-right text-[13px] font-semibold text-slate-900">
-            {skill.score}%
-          </span>
-        </div>
+        <span className="shrink-0 text-[13px] font-semibold text-slate-900">{skill.score}%</span>
       </div>
 
       <Progress

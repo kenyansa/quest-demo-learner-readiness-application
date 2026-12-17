@@ -39,7 +39,7 @@ export default function SkillBreakdown({ skills }: SkillBreakdownProps) {
                 aria-pressed={order === value}
                 onClick={() => setOrder(value)}
                 className={cn(
-                  'min-h-11 flex-1 rounded-md px-4 text-xs font-medium transition',
+                  'min-h-11 flex-1 whitespace-nowrap rounded-md px-4 text-xs font-medium transition',
                   order === value
                     ? 'bg-white text-blue-900 shadow-sm'
                     : 'text-slate-600 hover:text-blue-900'
