@@ -1,7 +1,7 @@
 import * as React from 'react';
-import { cn } from '../../utils/utils';
+import { cn } from '@/utils/utils';
 
-type BadgeVariant = 'default' | 'success' | 'warning' | 'danger';
+export type BadgeVariant = 'default' | 'success' | 'warning' | 'danger';
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   variant?: BadgeVariant;
@@ -9,7 +9,7 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 
 export function Badge({ className, variant = 'default', ...props }: BadgeProps) {
   const variants: Record<BadgeVariant, string> = {
-    default: 'bg-grey1 text-greyBlue',
+    default: 'bg-slate-100 text-slate-600',
     success: 'bg-emerald-50 text-emerald-700',
     warning: 'bg-amber-50 text-amber-700',
     danger: 'bg-rose-50 text-rose-700',

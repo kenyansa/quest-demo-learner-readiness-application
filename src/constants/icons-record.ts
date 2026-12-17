@@ -1,9 +1,7 @@
 import type { ComponentType, SVGProps } from 'react';
 import {
   LayoutDashboard,
-  Map,
   ClipboardList,
-  Trophy,
   Settings,
   User,
   GraduationCap,
@@ -14,15 +12,13 @@ import {
   Clock,
   ArrowRight,
 } from 'lucide-react';
-import TrendWave from '../assets/icons/Trendwave';
+import TrendWave from '@/assets/icons/trend-wave';
 
 export type IconType = ComponentType<SVGProps<SVGSVGElement>>;
 
 export const iconsRecord: Record<string, IconType> = {
   dashboard: LayoutDashboard,
-  journey: Map,
   activities: ClipboardList,
-  achievements: Trophy,
   settings: Settings,
   user: User,
 

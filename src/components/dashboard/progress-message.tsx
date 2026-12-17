@@ -1,4 +1,4 @@
-import type { ProgressMessageProps } from '../../types/progress';
+import type { ProgressMessageProps } from '@/types/progress';
 
 export default function ProgressMessage({ interpretation, description }: ProgressMessageProps) {
   return (

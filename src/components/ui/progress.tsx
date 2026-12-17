@@ -1,11 +1,12 @@
 import * as React from 'react';
-import { cn } from '../../utils/utils';
+import { cn } from '@/utils/utils';
 
 export interface ProgressProps extends React.HTMLAttributes<HTMLDivElement> {
   value: number;
+  barClassName?: string;
 }
 
-export function Progress({ value, className, ...props }: ProgressProps) {
+export function Progress({ value, className, barClassName = 'bg-navy', ...props }: ProgressProps) {
   const v = Math.min(100, Math.max(0, value));
 
   return (
@@ -18,7 +19,7 @@ export function Progress({ value, className, ...props }: ProgressProps) {
       aria-valuenow={v}
     >
       <div
-        className="h-full rounded-full bg-navy transition-all duration-500"
+        className={cn('h-full rounded-full transition-all duration-500', barClassName)}
         style={{ width: `${v}%` }}
       />
     </div>

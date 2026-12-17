@@ -1,15 +1,17 @@
 # Quest Learner Readiness Application
 
-A **mobile-first React + TypeScript dashboard** that visualizes learner readiness, activities, and AI-driven insights using structured dummy data.
+A **mobile-first React + TypeScript dashboard** that visualizes learner readiness, activities, and rule-based insights using structured dummy data.
 
 ---
 
 ## Features Overview
 
 - Readiness dashboard with score visualization and progress messaging
-- Skill breakdown with per-skill scoring
-- AI-generated insights derived from learner data (dummy)
-- “Up Next” activity recommendations
+- Skill breakdown with a score and status for each skill, sortable by strongest or focus first
+- Coach insight that links to the skill to focus on next
+- School grade and stage (for example, Grade 11, senior school)
+- “Up next” recommendations and a full activities list, with overdue deadlines marked
+- Keyboard and screen reader support, and reduced motion when the device asks for it
 - Centralized icon system
 - Modular UI components with clear separation of concerns
 - Mobile-first layout with responsive extension points
@@ -24,6 +26,7 @@ A **mobile-first React + TypeScript dashboard** that visualizes learner readines
 - **Tailwind CSS**
 - **React Router**
 - **lucide-react** (icons)
+- **Vitest** (unit tests)
 - Local JSON files as mock APIs
 
 ---
@@ -32,7 +35,7 @@ A **mobile-first React + TypeScript dashboard** that visualizes learner readines
 
 ### Prerequisites
 
-- Node.js ≥ 18
+- Node.js 20.19+ or 22.12+
 - npm or pnpm
 
 ### Installation
@@ -46,20 +49,29 @@ npm install
 
 ```
 
-### Runnig Locally
+### Running Locally
 
 ```bash
 npm run dev
+```
 
-Application will be at: http://localhost:5175
+The application runs at http://localhost:5175
 
+### Checks
+
+```bash
+npm test
+npm run lint
+npm run build
 ```
 
 ---
 
-## 🎥 Project Walkthrough
+## Project Walkthrough
 
 ▶️ [Watch the 5 minute Loom walkthrough](https://www.loom.com/share/f481e7981d5745219f4f9cfd664a9a17)
+
+The video shows an earlier version. Since then, levels became school grades, the Journey and Achievements placeholders were removed, and the Activities page, skill status labels and sorting were added.
 
 ## UI & Component Architecture
 
@@ -72,7 +84,7 @@ These components are style-driven and shared across the application to ensure vi
 
 Feature-level components responsible for composing UI primitives into meaningful dashboard sections:
 
-- **Cards**: Readiness summary, AI insights, and “Up Next”
+- **Cards**: Readiness summary, coach insight, and “Up next”
 - **Skills**: Skill breakdown and per-skill rows
 - Supporting visual components such as progress rings and contextual messages
 
@@ -91,6 +103,8 @@ Route-level containers responsible for:
 - Selecting and passing data
 - Acting as navigation boundaries
 
+Each route has its own folder. Files use kebab-case, and imports from another folder use the `@/` alias for `src/`.
+
 ### Routing (`routes`)
 
 Centralized routing configuration using React Router, including a fallback **NotFound** route for all invalid paths.
@@ -104,7 +118,20 @@ Centralized routing configuration using React Router, including a fallback **Not
 Located in `src/json/`:
 
 - `readiness.json` – readiness scores and skill metrics
-- `activities.json` – learner activity history and upcoming items
+- `activities.json` – recommended, optional and deadline activities
+
+The learner's grade is a number from 7 to 12. `lib/grade.ts` turns it into a label and school stage:
+
+```json
+{
+  "learner": {
+    "id": "learner_001",
+    "name": "Amani K.",
+    "grade": 11,
+    "gradeEndsOn": "2027-11-01"
+  }
+}
+```
 
 ### Usage Pattern
 
@@ -118,9 +145,9 @@ Located in `src/json/`:
 
 Encapsulates derived logic away from UI components:
 
-- Sorts skills by score
-- Identifies strongest and weakest areas
-- Generates a contextual insight message based on score variance
+- Finds the strongest skill and the skill to focus on next
+- Writes the message from the gap between them, with a different message when scores are within 15 points
+- Returns nothing when there are no skills, and the card is hidden
 
 This approach keeps components declarative and makes the logic easily testable or replaceable with server-side insights.
 
@@ -129,6 +156,7 @@ This approach keeps components declarative and makes the logic easily testable o
 ## Styling
 
 - Tailwind CSS with a global stylesheet (`globals.css`)
+- Brand colours defined once as theme tokens in its `@theme` block
 - Neutral background color and full-height layout
 - Mobile-first styling approach with responsive breakpoints
 
@@ -147,7 +175,8 @@ This approach keeps components declarative and makes the logic easily testable o
 - No global state management library (kept intentionally lightweight)
 - No real backend or persistence layer
 - Minimal animation to prioritize clarity and maintainability
-- Planned to use Recharts library for trend visualization, but opted for a simpler implementation due to scope
+- CSS and SVG instead of a chart library, because there is one snapshot of four scores
+- Skill and overall statuses come from the JSON, as they would from an API, and are not recalculated from scores
 
 ---
 

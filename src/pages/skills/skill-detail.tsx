@@ -1,12 +1,13 @@
 import { Link, useParams } from 'react-router-dom';
-import { Button } from '../../components/ui/button';
-import { Card, CardContent } from '../../components/ui/card';
-import { Progress } from '../../components/ui/progress';
-import { skillMeta } from '../../lib/skill-meta';
-import type { SkillId } from '../../types/readiness';
-import { sortActivitiesByPriorityThenDueDate, statusLabel } from '../../utils/utils';
-import { Badge } from '../../components/ui/badge';
-import { activities, readiness } from '../../utils/mock';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import { Progress } from '@/components/ui/progress';
+import { skillMeta } from '@/lib/skill-meta';
+import { skillStatus } from '@/lib/skill-status';
+import type { SkillId } from '@/types/readiness';
+import { cn, formatDueDate, isOverdue, sortActivitiesByPriorityThenDueDate } from '@/utils/utils';
+import { Badge } from '@/components/ui/badge';
+import { activities, readiness } from '@/utils/mock';
 
 export default function SkillDetail() {
   const { skillId } = useParams();
@@ -19,7 +20,7 @@ export default function SkillDetail() {
       <div className="p-4 space-y-4">
         <Card className="border border-slate-200/40 shadow-sm hover:shadow-md transition-all">
           <CardContent className="p-6 space-y-4">
-            <h1 className="text-lg font-semibold text-violet-700">Skill not found</h1>
+            <h1 className="text-lg font-semibold text-blue-900">Skill not found</h1>
             <p className="text-sm text-slate-600">
               We couldn’t find that skill. Please go back to your dashboard.
             </p>
@@ -33,6 +34,7 @@ export default function SkillDetail() {
   }
 
   const meta = skillMeta[skill.id];
+  const status = skillStatus[skill.status];
   const Icon = meta.icon;
 
   const suggested = activities
@@ -43,7 +45,7 @@ export default function SkillDetail() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-xl md:text-2xl font-semibold text-violet-700 leading-snug">
+      <h1 className="text-xl md:text-2xl font-semibold text-blue-900 leading-snug">
         {skill.label}
       </h1>
 
@@ -51,21 +53,23 @@ export default function SkillDetail() {
         <CardContent className="p-6 space-y-4">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="p-2 rounded-md" style={{ backgroundColor: `${meta.color}15` }}>
-                <Icon className="h-5 w-5" style={{ color: meta.color }} />
+              <div className={cn('p-2 rounded-md', meta.tintClass)}>
+                <Icon className={cn('h-5 w-5', meta.iconClass)} />
               </div>
 
               <div>
-                <p className="text-sm font-medium text-violet-700">{skill.label}</p>
-                <p className="text-xs text-slate-600">{statusLabel(skill.status)}</p>
+                <p className="text-sm font-medium text-blue-900">{skill.label}</p>
+                <Badge variant={status.variant} className="mt-1">
+                  {status.label}
+                </Badge>
               </div>
             </div>
 
-            <Badge className="text-xs">{skill.score}%</Badge>
+            <p className="text-lg font-semibold text-slate-900">{skill.score}%</p>
           </div>
 
           <div className="space-y-2">
-            <Progress value={skill.score} className="h-2 rounded-full bg-slate-200" />
+            <Progress value={skill.score} aria-label={`${skill.label} score`} />
             <p className="text-sm text-slate-700 leading-relaxed">{skill.description}</p>
           </div>
         </CardContent>
@@ -73,7 +77,7 @@ export default function SkillDetail() {
 
       <Card className="border border-slate-200/40 shadow-sm hover:shadow-md transition-all rounded-xl">
         <CardContent className="p-6 space-y-3">
-          <h2 className="text-sm font-semibold text-violet-700">Suggested next steps</h2>
+          <h2 className="text-sm font-semibold text-blue-900">Suggested next steps</h2>
 
           {suggested.length === 0 ? (
             <p className="text-sm text-slate-600">No activities available for this skill yet.</p>
@@ -82,13 +86,9 @@ export default function SkillDetail() {
               {suggested.map((a) => (
                 <li
                   key={a.id}
-                  className="
-                    border border-slate-200/30 rounded-lg p-3
-                    hover:bg-slate-50 shadow-sm hover:shadow-md
-                    transition-all cursor-pointer
-                  "
+                  className="border border-slate-200/30 rounded-lg p-3 shadow-sm"
                 >
-                  <p className="text-sm font-medium text-violet-700">{a.title}</p>
+                  <p className="text-sm font-medium text-blue-900">{a.title}</p>
                   <p className="text-xs text-slate-600 mt-1">{a.description}</p>
 
                   {a.durationMinutes && (
@@ -96,7 +96,7 @@ export default function SkillDetail() {
                   )}
                   {a.dueDate && (
                     <p className="text-xs text-slate-600 mt-2">
-                      Due {new Date(a.dueDate).toLocaleDateString()}
+                      {isOverdue(a) ? 'Was due' : 'Due'} {formatDueDate(a.dueDate)}
                     </p>
                   )}
                 </li>

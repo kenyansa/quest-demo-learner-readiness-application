@@ -1,24 +1,23 @@
 import { NavLink } from 'react-router-dom';
-import { iconsRecord } from '../constants/icons-record';
-
-const navItems = [
-  { label: 'Home', to: '/', icon: iconsRecord.dashboard },
-  { label: 'Journey', to: '/journey', icon: iconsRecord.journey },
-  { label: 'Activities', to: '/activities', icon: iconsRecord.activities },
-  { label: 'Profile', to: '/profile', icon: iconsRecord.user },
-];
+import { navItems } from '@/constants/nav-items';
+import { cn } from '@/utils/utils';
 
 export default function MobileNav() {
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-slate-100">
-      <ul className="flex justify-around">
+    <nav
+      aria-label="Main"
+      className="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-slate-100"
+    >
+      <ul className="flex">
         {navItems.map(({ label, to, icon: Icon }) => (
-          <li key={label}>
+          <li key={to} className="flex-1">
             <NavLink
               to={to}
               className={({ isActive }) =>
-                `flex flex-col items-center justify-center px-3 py-2 text-xs transition
-                 ${isActive ? 'text-blue-900' : 'text-slate-500 hover:text-blue-900'}`
+                cn(
+                  'flex flex-col items-center justify-center px-3 py-2 text-xs transition',
+                  isActive ? 'font-medium text-blue-900' : 'text-slate-600 hover:text-blue-900'
+                )
               }
             >
               <Icon className="h-5 w-5 mb-1" />

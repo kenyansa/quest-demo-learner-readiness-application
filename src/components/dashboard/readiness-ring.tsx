@@ -11,7 +11,7 @@ export default function ReadinessRing({ value, size = 96, strokeWidth = 8 }: Rea
   const offset = circumference - (clamped / 100) * circumference;
 
   return (
-    <svg width={size} height={size} className="-rotate-90">
+    <svg width={size} height={size} className="-rotate-90" aria-hidden>
       <circle
         cx={size / 2}
         cy={size / 2}

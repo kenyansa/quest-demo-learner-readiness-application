@@ -1,11 +1,10 @@
-import { useNavigate } from 'react-router-dom';
-import { Card, CardContent } from '../../components/ui/card';
+import { Link } from 'react-router-dom';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
 
 export default function NotFound() {
-  const navigate = useNavigate();
-
   return (
-    <div className="min-h-[70vh] flex items-center justify-center p-4">
+    <main className="min-h-[70vh] flex items-center justify-center p-4">
       <Card className="w-full max-w-md">
         <CardContent className="p-6 space-y-4">
           <div className="space-y-1">
@@ -15,14 +14,11 @@ export default function NotFound() {
             </p>
           </div>
 
-          <button
-            className="w-full rounded-md bg-blue-900 px-4 py-2 text-white"
-            onClick={() => navigate('/')}
-          >
-            Back to Dashboard
-          </button>
+          <Button asChild className="w-full">
+            <Link to="/">Back to Dashboard</Link>
+          </Button>
         </CardContent>
       </Card>
-    </div>
+    </main>
   );
 }

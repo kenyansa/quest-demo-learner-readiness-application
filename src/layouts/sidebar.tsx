@@ -1,35 +1,25 @@
 import { NavLink } from 'react-router-dom';
-import { iconsRecord } from '../constants/icons-record';
-
-const navItems = [
-  { label: 'Dashboard', to: '/', icon: iconsRecord.dashboard },
-  { label: 'My Journey', to: '/journey', icon: iconsRecord.journey },
-  { label: 'Activities', to: '/activities', icon: iconsRecord.activities },
-  {
-    label: 'Achievements',
-    to: '/achievements',
-    icon: iconsRecord.achievements,
-  },
-];
+import { navItems } from '@/constants/nav-items';
+import { cn } from '@/utils/utils';
 
 export default function Sidebar() {
   return (
-    <aside className="w-64 bg-white min-h-screen p-4">
-      <nav className="space-y-1">
+    <aside className="w-64 bg-white p-4">
+      <nav aria-label="Main" className="space-y-1">
         {navItems.map(({ label, to, icon: Icon }) => (
           <NavLink
-            key={label}
+            key={to}
             to={to}
             className={({ isActive }) =>
-              `flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-all
-                ${
-                  isActive
-                    ? 'bg-slate-100 text-blue-800'
-                    : 'text-slate-800 hover:bg-slate-100 hover:text-blue-800'
-                }`
+              cn(
+                'flex min-h-11 items-center gap-3 rounded-md px-3 text-sm font-medium transition-colors',
+                isActive
+                  ? 'bg-slate-100 text-blue-800'
+                  : 'text-slate-800 hover:bg-slate-100 hover:text-blue-800'
+              )
             }
           >
-            <Icon className="h-5 w-5 transition-colors" />
+            <Icon className="h-5 w-5" />
             {label}
           </NavLink>
         ))}
